@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+: Keine Sicherung der App-Daten ins Google-Konto (Cloud).
+  Die direkte Übertragung auf ein neues Handy (Kabel/WLAN, ohne Cloud) bleibt erlaubt.
+  Für Android 11 und älter schaltet android:allowBackup="false" im Manifest beides ab.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+</data-extraction-rules>

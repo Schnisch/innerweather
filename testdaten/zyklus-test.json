@@ -1,0 +1,336 @@
+{
+  "format": "innerweather-backup",
+  "version": 1,
+  "exportedAt": "2026-12-04T12:00:00",
+  "settings": {
+    "gender": "frau",
+    "spiritual": true,
+    "lang": "de",
+    "dayStart": 0
+  },
+  "prayers": [],
+  "friends": [],
+  "entries": {
+    "2026-06-15": {
+      "mood": 2
+    },
+    "2026-06-18": {
+      "mood": 2
+    },
+    "2026-06-21": {
+      "mood": 1
+    },
+    "2026-06-22": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-06-23": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-06-24": {
+      "mood": 3,
+      "period": 3,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-06-25": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-06-26": {
+      "mood": 3,
+      "period": 1,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-06-27": {
+      "mood": 2
+    },
+    "2026-06-30": {
+      "mood": 2
+    },
+    "2026-07-03": {
+      "mood": 1
+    },
+    "2026-07-06": {
+      "mood": 3
+    },
+    "2026-07-09": {
+      "mood": 2
+    },
+    "2026-07-12": {
+      "mood": 2
+    },
+    "2026-07-15": {
+      "mood": 1
+    },
+    "2026-07-18": {
+      "mood": 3
+    },
+    "2026-07-19": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-07-20": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-07-21": {
+      "mood": 3,
+      "period": 3,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-07-22": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-07-24": {
+      "mood": 2
+    },
+    "2026-07-27": {
+      "mood": 1
+    },
+    "2026-07-30": {
+      "mood": 3
+    },
+    "2026-08-02": {
+      "mood": 2
+    },
+    "2026-08-05": {
+      "mood": 2
+    },
+    "2026-08-08": {
+      "mood": 1
+    },
+    "2026-08-11": {
+      "mood": 3
+    },
+    "2026-08-14": {
+      "mood": 2
+    },
+    "2026-08-17": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-08-18": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-08-19": {
+      "mood": 3,
+      "period": 3,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-08-20": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-08-21": {
+      "mood": 3,
+      "period": 1,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-08-22": {
+      "mood": 3,
+      "period": 1,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-08-23": {
+      "mood": 3
+    },
+    "2026-08-26": {
+      "mood": 2
+    },
+    "2026-08-29": {
+      "mood": 2
+    },
+    "2026-09-01": {
+      "mood": 1
+    },
+    "2026-09-04": {
+      "mood": 3
+    },
+    "2026-09-07": {
+      "mood": 2
+    },
+    "2026-09-10": {
+      "mood": 2
+    },
+    "2026-09-13": {
+      "mood": 1
+    },
+    "2026-09-14": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-09-15": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-09-16": {
+      "mood": 3
+    },
+    "2026-09-17": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-09-18": {
+      "mood": 3,
+      "period": 1,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-09-19": {
+      "mood": 2
+    },
+    "2026-09-22": {
+      "mood": 2
+    },
+    "2026-09-25": {
+      "mood": 1
+    },
+    "2026-09-28": {
+      "mood": 3
+    },
+    "2026-10-01": {
+      "mood": 2
+    },
+    "2026-10-04": {
+      "mood": 2
+    },
+    "2026-10-07": {
+      "mood": 1
+    },
+    "2026-10-10": {
+      "mood": 3
+    },
+    "2026-10-13": {
+      "mood": 2
+    },
+    "2026-10-14": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-10-15": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-10-16": {
+      "mood": 3,
+      "period": 3,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-10-17": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-10-19": {
+      "mood": 1
+    },
+    "2026-10-22": {
+      "mood": 3
+    },
+    "2026-10-25": {
+      "mood": 2
+    },
+    "2026-10-28": {
+      "mood": 2
+    },
+    "2026-10-31": {
+      "mood": 1
+    },
+    "2026-11-03": {
+      "mood": 3
+    },
+    "2026-11-06": {
+      "mood": 2
+    },
+    "2026-11-09": {
+      "mood": 4,
+      "period": 2,
+      "periodSymptoms": "Ja",
+      "periodNotes": "Bauchkrämpfe"
+    },
+    "2026-11-10": {
+      "mood": 4,
+      "period": 3,
+      "periodSymptoms": "Ja",
+      "periodNotes": ""
+    },
+    "2026-11-11": {
+      "mood": 3,
+      "period": 3,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-11-12": {
+      "mood": 3,
+      "period": 2,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-11-13": {
+      "mood": 3,
+      "period": 1,
+      "periodSymptoms": "Nein",
+      "periodNotes": ""
+    },
+    "2026-11-15": {
+      "mood": 3
+    },
+    "2026-11-18": {
+      "mood": 2
+    },
+    "2026-11-21": {
+      "mood": 2
+    },
+    "2026-11-24": {
+      "mood": 1
+    },
+    "2026-11-27": {
+      "mood": 3
+    },
+    "2026-11-30": {
+      "mood": 2
+    },
+    "2026-12-03": {
+      "mood": 2
+    }
+  }
+}
