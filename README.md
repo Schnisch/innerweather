@@ -10,10 +10,6 @@ flutter pub get
 ```
 
 ```bash
-flutter test
-```
-
-```bash
 flutter run
 ```
 
@@ -56,6 +52,15 @@ Release-Builds brauchen einen eigenen Signierschlüssel; ohne ihn bricht `flutte
 4. Datenschutzerklärung und Play-Console-Angaben: `docs/datenschutz.md`, `docs/play-store.md`
    (vorher Kontakt-Platzhalter ersetzen, auch in `lib/l10n/privacy.dart`).
 
+## Texte ändern
+
+- Deutsche Texte stehen direkt im Code (`lib/ui/…`) und sind zugleich Schlüssel für die englische Übersetzung in
+  `lib/l10n/strings.dart`. Wer einen deutschen Text ändert, muss den Schlüssel dort genauso ändern, sonst fehlt die
+  englische Übersetzung (es erscheint dann der deutsche Text).
+- Antwortmöglichkeiten in `lib/data/categories.dart` (z. B. Schlaf „Gut/Geht so/Schlecht“) werden **gespeichert**. Diese bitte
+  nicht umbenennen, sonst passen bereits gespeicherte Einträge nicht mehr.
+- Datenschutzerklärung: `lib/l10n/privacy.dart` (in der App) und `docs/datenschutz.md` (für die Website) gleich halten.
+
 ## Code-Struktur
 
 ```
@@ -81,8 +86,4 @@ lib/
     onboarding/              Fragen beim ersten Öffnen
     today/  faith/  friends/  calendar/  settings/
     widgets/                 Wiederverwendbare Bausteine (Karten, Auswahl, Eingaben, Layout, Logo)
-test/
-  data_test.dart             Datenschicht (Modell, Datenbank, Auswertung, Sicherung)
-  app_test.dart              Abläufe in der App
-  helpers.dart               Testdatenbank und App-Start für Tests
 ```
