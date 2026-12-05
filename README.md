@@ -1,9 +1,59 @@
-# Innerweather
+<p align="center">
+  <img src="assets/icon/icon.png" width="96" alt="Innerweather-Logo">
+</p>
 
-Flutter-App für den täglichen Wohlbefinden-Check-in (Körperlich, Seelisch, optional Glaube) mit Monatskalender,
-Wochen- und Monatsübersicht und einem Freundesbuch, das an fällige Treffen erinnert. Alle Daten bleiben lokal auf dem Gerät.
+<h1 align="center">Innerweather</h1>
 
-## Starten
+<p align="center">
+  <b>Dein inneres Wetter im Blick – ein ruhiger, täglicher Check-in für Körper, Seele und Glauben.</b><br>
+  Privat, offline und ohne Konto.
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/heute.png" width="260" alt="Tages-Check-in">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/uebersicht.png" width="260" alt="Monatsübersicht">
+</p>
+
+## Was ist Innerweather?
+
+Innerweather hilft dir, jeden Tag in einer Minute festzuhalten, wie es dir geht – und mit der Zeit Muster zu
+erkennen: Wann geht es dir gut, was belastet dich, wie hängen Schlaf, Stimmung und Beschwerden zusammen?
+
+## Funktionen
+
+- **Täglicher Check-in** – Stimmung von 1 bis 5, Schlaf, Essen, Gefühle und Dankbarkeit
+- **Körperlich & Seelisch** – Beschwerden wie Panik, Stress oder innere Unruhe mit Tageszeit und Auslöser
+- **Periode** (optional) – Stärke und Beschwerden mit eintragen
+- **Glaube** (optional) – Bibelstelle des Tages und Gebetsanliegen
+- **Monatskalender** – jeder Tag in der Farbe seiner Stimmung
+- **Wochen- und Monatsübersicht** – das Wichtigste auf einen Blick, Details zum Aufklappen
+- **Vertraute** – behalte im Blick, wann du dich bei wem mal wieder melden solltest, inklusive Geburtstagen
+- **Erinnerung** – auf Wunsch eine tägliche Benachrichtigung zum Check-in
+- **Deutsch & Englisch**
+
+## Deine Daten gehören dir
+
+- Alles bleibt **lokal auf deinem Handy** – keine Cloud, kein Konto, keine Werbung, kein Tracking
+- Keine automatische Cloud-Sicherung durch Android oder iCloud
+- Sicherung nur, wenn du sie willst: als ZIP-Datei exportieren und auf einem neuen Handy wiederherstellen
+
+Details stehen in der [Datenschutzerklärung](docs/datenschutz.md).
+
+## Installieren (Android)
+
+1. Unter [**Releases**](../../releases) die neueste `app-release.apk` herunterladen.
+2. Die Datei auf dem Handy öffnen. Beim ersten Mal fragt Android, ob die Installation aus dieser Quelle erlaubt
+   werden soll – einmal bestätigen.
+3. Fertig. Updates installierst du genauso; deine Einträge bleiben dabei erhalten.
+
+> Eine iOS-Version gibt es derzeit nicht als Download.
+
+---
+
+## Für Entwickler
+
+### Starten
 
 ```bash
 flutter pub get
@@ -15,15 +65,15 @@ flutter run
 
 iOS lässt sich nur auf einem Mac mit Xcode bauen.
 
-## Speicherung
+### Speicherung
 
-- Tage, Gebetsanliegen und Freunde: SQLite-Datenbank `innerweather.db` im privaten App-Ordner
+- Tage, Gebetsanliegen und Vertraute: SQLite-Datenbank `innerweather.db` im privaten App-Ordner
 - Einstellungen (Profil, Sprache, Erinnerung, Tagesbeginn): `shared_preferences`
 - Keine Cloud-Sicherung (Android: `allowBackup=false`; iOS: Datenbank-Ordner vom iCloud-Backup ausgenommen)
 - Sicherung manuell über Export/Wiederherstellen als ZIP-Datei (unverschlüsselt); die App erinnert alle 30 Tage daran
 - Gescheiterte Schreibvorgänge werden angezeigt und erneut versucht; Wiederherstellen läuft in einer Transaktion
 
-## Veröffentlichen (Android)
+### Veröffentlichen (Android)
 
 Release-Builds brauchen einen eigenen Signierschlüssel; ohne ihn bricht `flutter build apk --release` bzw.
 `flutter build appbundle` mit einer Meldung ab. Debug-Builds (Emulator, Android Studio) brauchen nichts.
@@ -52,7 +102,7 @@ Release-Builds brauchen einen eigenen Signierschlüssel; ohne ihn bricht `flutte
 4. Datenschutzerklärung und Play-Console-Angaben: `docs/datenschutz.md`, `docs/play-store.md`
    (vorher Kontakt-Platzhalter ersetzen, auch in `lib/l10n/privacy.dart`).
 
-## Texte ändern
+### Texte ändern
 
 - Deutsche Texte stehen direkt im Code (`lib/ui/…`) und sind zugleich Schlüssel für die englische Übersetzung in
   `lib/l10n/strings.dart`. Wer einen deutschen Text ändert, muss den Schlüssel dort genauso ändern, sonst fehlt die
@@ -61,7 +111,7 @@ Release-Builds brauchen einen eigenen Signierschlüssel; ohne ihn bricht `flutte
   nicht umbenennen, sonst passen bereits gespeicherte Einträge nicht mehr.
 - Datenschutzerklärung: `lib/l10n/privacy.dart` (in der App) und `docs/datenschutz.md` (für die Website) gleich halten.
 
-## Code-Struktur
+### Code-Struktur
 
 ```
 lib/
