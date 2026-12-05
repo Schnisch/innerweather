@@ -48,7 +48,7 @@ Future<void> restoreBackupFile(BuildContext context, AppState state) async {
     builder: (dialog) => AlertDialog(
       title: Text(t('Sicherung wiederherstellen?')),
       content: Text('${dayCount(backup.entries.length)}, ${backup.prayers.length} ${t('Gebetsanliegen')}, '
-          '${backup.friends.length} ${t('Freunde')}.\n\n'
+          '${backup.friends.length} ${t('Vertraute')}.\n\n'
           '${t('Alle Einträge auf diesem Handy werden durch die Sicherung ersetzt.')}'),
       actions: [
         TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(t('Abbrechen'))),

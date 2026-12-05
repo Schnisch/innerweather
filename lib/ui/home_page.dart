@@ -85,7 +85,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         destinations: [
           _destination(Icons.home_outlined, Icons.home, 'Heute'),
           if (state.showFaith) _destination(Icons.auto_stories_outlined, Icons.auto_stories, 'Glaube'),
-          _destination(Icons.people_outline, Icons.people, 'Freunde'),
+          _destination(Icons.people_outline, Icons.people, 'Vertraute'),
           _destination(Icons.calendar_today_outlined, Icons.calendar_today, 'Kalender'),
         ],
       ),

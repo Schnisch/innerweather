@@ -124,7 +124,6 @@ const _en = {
   'Nein, danke': 'No, thanks',
   'Bibelstellen und Gebetsanliegen im Bereich „Glaube“.': 'Bible verses and prayer requests in the “Faith” area.',
   'Bibelstelle': 'Bible verse',
-  'Freunde': 'Friends',
   'Datenschutz': 'Privacy',
   'Alles bleibt auf deinem Gerät. Die App hat keinen Internetzugriff.':
       'Everything stays on your device. The app has no internet access.',
