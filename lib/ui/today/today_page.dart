@@ -25,19 +25,19 @@ class TodayPage extends StatelessWidget {
       PageIntro(
         eyebrow: formatDay(state.day).toUpperCase(),
         title: t('Wie geht es dir heute?'),
-        intro: t('Halte fest, was dein inneres Wetter beeinflusst.'),
+        intro: t(''),
         action: SettingsButton(state: state),
       ),
       if (state.backupDue(DateTime.now())) _BackupReminderCard(state: state),
       _MoodCard(state: state),
-      SectionHeader(icon: Icons.accessibility_new, title: t('Körperlich')),
+      SectionHeader(icon: Icons.accessibility_new, title: t('Körperlich'), tint: peachSoft),
       if (state.showPeriod) _PeriodCard(state: state),
       CheckinCard(title: t('Wie habe ich geschlafen?'), children: [
         Choices(options: sleepOptions, isActive: (o) => e.sleep == o, onTap: (o) => state.edit(() => e.sleep = o)),
       ]),
       _MealsCard(state: state),
-      SectionHeader(icon: Icons.psychology_outlined, title: t('Seelisch')),
-      CheckinCard(title: t('Welche Gefühle hatte ich?'), children: [
+      SectionHeader(icon: Icons.psychology_outlined, title: t('Seelisch'), tint: lavenderSoft),
+      CheckinCard(title: t('Welche Gefühle hatte ich heute?'), children: [
         AddField(
           hint: t('Gefühl hinzufügen'),
           onAdd: (v) => e.feelings.contains(v) ? null : state.edit(() => e.feelings.add(v)),
@@ -45,7 +45,7 @@ class TodayPage extends StatelessWidget {
         TagChips(tags: e.feelings, onRemove: (tag) => state.edit(() => e.feelings.remove(tag))),
       ]),
       for (final c in symptomCategories) _SymptomCard(state: state, key: ValueKey(c.key), category: c),
-      CheckinCard(title: t('Dafür bin ich heute dankbar'), children: [
+      CheckinCard(title: t('Dafür bin ich heute dankbar:'), children: [
         NoteField(
           value: e.gratitude,
           hint: t('Schreib etwas auf …'),
@@ -144,7 +144,7 @@ class _MoodCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: selected ? primary : Colors.transparent, width: 2),
                 boxShadow:
-                    selected ? const [BoxShadow(color: Color(0x29315C4C), blurRadius: 10, offset: Offset(0, 3))] : null,
+                    selected ? const [BoxShadow(color: Color(0x294A7364), blurRadius: 10, offset: Offset(0, 3))] : null,
               ),
               child: Text('$s', style: const TextStyle(color: Color(0xFF52615A), fontWeight: FontWeight.w600)),
             ),
@@ -189,7 +189,7 @@ class _PeriodCard extends StatelessWidget {
           ],
         ]),
         if (e.period > 0)
-          SubQuestion(title: t('Beschwerden?'), children: [
+          SubQuestion(title: t('Konkrete Beschwerden?'), children: [
             Choices(
               options: yesNoOptions,
               maxWidth: 220,

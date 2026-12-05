@@ -23,7 +23,7 @@ class FaithPage extends StatelessWidget {
       PageIntro(
         eyebrow: formatDay(state.day).toUpperCase(),
         title: t('Geistliches Leben'),
-        intro: t('Halte fest, was Gott dir heute sagt und wofür du betest.'),
+        intro: t('Halte deine Beziehung mit Gott fest.'),
         action: SettingsButton(state: state),
       ),
       CheckinCard(title: t('Bibelstelle des Tages'), children: [

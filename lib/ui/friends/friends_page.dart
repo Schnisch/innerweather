@@ -20,8 +20,8 @@ class FriendsPage extends StatelessWidget {
     final friends = sortFriends(state.friends, today);
     return PageList(children: [
       PageIntro(
-        eyebrow: t('FREUNDESBUCH'),
-        title: t('Freunde'),
+        eyebrow: formatDay(state.day).toUpperCase(),
+        title: t('Vertraute'),
         intro: t('Damit du niemanden aus den Augen verlierst.'),
         action: SettingsButton(state: state),
       ),
@@ -131,6 +131,6 @@ class _Chip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
         decoration: BoxDecoration(color: selectedGreen, borderRadius: BorderRadius.circular(10)),
-        child: Text(text, style: const TextStyle(color: Color(0xFF315B49), fontSize: 11, fontWeight: FontWeight.w600)),
+        child: Text(text, style: const TextStyle(color: primary, fontSize: 11, fontWeight: FontWeight.w600)),
       );
 }

@@ -22,13 +22,9 @@ class Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = rose
-        ? (active ? const Color(0xFFA25454) : const Color(0xFF8E7C79))
-        : (active ? const Color(0xFF315B49) : const Color(0xFF7A8781));
-    final bg = rose ? (active ? const Color(0xFFF8E9E6) : const Color(0xFFFCFBFA)) : (active ? selectedGreen : surface);
-    final border = rose
-        ? (active ? const Color(0xFFBF7773) : const Color(0xFFE8E5E4))
-        : (active ? const Color(0xFF648573) : const Color(0xFFE2E7E3));
+    final fg = rose ? (active ? periodRed : const Color(0xFF8E7F7C)) : (active ? primary : const Color(0xFF7C8580));
+    final bg = rose ? (active ? roseSoft : surface) : (active ? selectedGreen : surface);
+    final border = rose ? (active ? const Color(0xFFDDA5A2) : line) : (active ? const Color(0xFF9DBDAA) : line);
     final radius = BorderRadius.circular(rose ? 12 : 11);
     return Semantics(
       button: true,
@@ -136,7 +132,7 @@ class OutlineAction extends StatelessWidget {
         label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         style: OutlinedButton.styleFrom(
           foregroundColor: primary,
-          backgroundColor: Colors.white,
+          backgroundColor: navBackground,
           minimumSize: const Size.fromHeight(48),
           side: const BorderSide(color: line),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

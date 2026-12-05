@@ -60,7 +60,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         child: Column(children: [
           if (saveError != null)
             Material(
-              color: const Color(0xFFF8E9E6),
+              color: roseSoft,
               child: ListTile(
                 leading: const Icon(Icons.error_outline, color: periodRed),
                 title: Text(saveError, style: const TextStyle(color: periodRed, fontSize: 13)),
@@ -80,7 +80,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       bottomNavigationBar: NavigationBar(
         selectedIndex: state.tabs.indexOf(state.currentTab),
         onDestinationSelected: state.selectTab,
-        backgroundColor: Colors.white,
+        backgroundColor: navBackground,
         indicatorColor: selectedGreen,
         destinations: [
           _destination(Icons.home_outlined, Icons.home, 'Heute'),

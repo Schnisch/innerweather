@@ -24,7 +24,6 @@ class CalendarPage extends StatefulWidget {
 
 class _CalendarPageState extends State<CalendarPage> {
   int _offset = 0; // Monate vor/zurück
-  bool _periodOnly = false;
 
   AppState get state => widget.state;
 
@@ -35,30 +34,13 @@ class _CalendarPageState extends State<CalendarPage> {
     final last = DateTime(first.year, first.month + 1, 0);
     final month = summarize(state.entries, first, last);
     final average = month.avgMood;
-    final periodOnly = _periodOnly && state.showPeriod;
-    final cycle = periodOnly ? cycleInfo(state.entries) : null;
-    // Erwartete nächste Periode: ab dem geschätzten Beginn so viele Tage wie eine Periode im Schnitt dauert
-    final expected = {
-      if (cycle?.nextStart case final next?)
-        for (var i = 0; i < cycle!.duration; i++) dateKey(DateTime(next.year, next.month, next.day + i)),
-    };
 
     return PageList(children: [
       PageIntro(
         eyebrow: t('DEINE ÜBERSICHT'),
         title: t('Monatskalender'),
-        intro: t(state.showPeriod
-            ? 'Erkenne Zusammenhänge zwischen Stimmung, Periode und Symptomen.'
-            : 'Erkenne Zusammenhänge zwischen Stimmung und Symptomen.'),
+        intro: t(""),
       ),
-      if (state.showPeriod) ...[
-        Choices(
-          options: const ['Alles', 'Nur Periode'],
-          isActive: (o) => (o == 'Nur Periode') == periodOnly,
-          onTap: (o) => setState(() => _periodOnly = o == 'Nur Periode'),
-        ),
-        const SizedBox(height: 12),
-      ],
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 19),
         decoration: cardDecoration,
@@ -85,7 +67,7 @@ class _CalendarPageState extends State<CalendarPage> {
               Expanded(
                 child: Text(d,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFF9AA39E), fontSize: 10, fontWeight: FontWeight.w600)),
+                    style: const TextStyle(color: Color(0xFF9C9A94), fontSize: 10, fontWeight: FontWeight.w600)),
               ),
           ]),
           const SizedBox(height: 7),
@@ -99,12 +81,7 @@ class _CalendarPageState extends State<CalendarPage> {
             physics: const NeverScrollableScrollPhysics(),
             children: [
               for (var i = 1; i < first.weekday; i++) const SizedBox(),
-              for (var d = 1; d <= last.day; d++)
-                _DayCell(
-                    state: state,
-                    date: DateTime(first.year, first.month, d),
-                    periodOnly: periodOnly,
-                    expected: expected.contains(dateKey(DateTime(first.year, first.month, d)))),
+              for (var d = 1; d <= last.day; d++) _DayCell(state: state, date: DateTime(first.year, first.month, d)),
             ],
           ),
           Container(
@@ -112,50 +89,23 @@ class _CalendarPageState extends State<CalendarPage> {
             padding: const EdgeInsets.only(top: 14),
             decoration: const BoxDecoration(border: Border(top: BorderSide(color: divider))),
             child: Wrap(spacing: 13, runSpacing: 9, children: [
-              if (periodOnly)
-                for (var p = 1; p <= 3; p++) _legend(ColorDot(periodShade(p)), periodLevels[p - 1]),
-              if (periodOnly)
-                _legend(const _ExpectedMark(), 'Erwartet')
-              else ...[
-                _legend(ColorDot(moodColors[2]), 'Gut'),
-                _legend(ColorDot(moodColors[3]), 'Okay'),
-                _legend(ColorDot(moodColors[5]), 'Schwer'),
-                if (state.showPeriod) _legend(const Icon(Icons.water_drop, size: 11, color: periodRed), 'Periode'),
-                if (state.showFaith) _legend(const Icon(Icons.auto_stories, size: 11, color: primary), 'Glaube'),
-              ],
+              _legend(ColorDot(moodColors[2]), 'Gut'),
+              _legend(ColorDot(moodColors[3]), 'Okay'),
+              _legend(ColorDot(moodColors[5]), 'Schwer'),
+              if (state.showPeriod) _legend(const Icon(Icons.water_drop, size: 11, color: periodRed), 'Periode'),
+              if (state.showFaith) _legend(const Icon(Icons.auto_stories, size: 11, color: primary), 'Glaube'),
             ]),
           ),
         ]),
       ),
       const SizedBox(height: 12),
-      if (periodOnly) ...[
-        Row(children: [
-          _summaryTile(t('Ø Zyklus'), '${cycle?.avgLength ?? '–'}', t('Tage')),
+      Row(children: [
+        _summaryTile(t('Ø Stimmung'), average == null ? '–' : formatDecimal(average), '/ 5'),
+        if (state.showPeriod) ...[
           const SizedBox(width: 8),
           _summaryTile(t('Periodentage'), '${month.periodDays}', null),
-        ]),
-        const SizedBox(height: 10),
-        Text(
-          switch (cycle) {
-            null => t('Trage deine Periode ein, dann wird hier dein Zyklus berechnet.'),
-            (:final lastStart, nextStart: null, cycles: _, avgLength: _, duration: _) =>
-              '${t('Letzter Beginn')}: ${formatShort(lastStart)}. '
-                  '${t('Ab der zweiten eingetragenen Periode wird die Zykluslänge berechnet.')}',
-            (:final lastStart, :final nextStart?, :final cycles, avgLength: _, duration: _) =>
-              '${t('Letzter Beginn')}: ${formatShort(lastStart)}. '
-                  '${t('Nächste Periode etwa am')} ${formatShort(nextStart)} '
-                  '(${t('geschätzt aus')} ${cycles == 1 ? t('1 Zyklus') : '$cycles ${t('Zyklen')}'}).',
-          },
-          style: noteStyle,
-        ),
-      ] else
-        Row(children: [
-          _summaryTile(t('Ø Stimmung'), average == null ? '–' : formatDecimal(average), '/ 5'),
-          if (state.showPeriod) ...[
-            const SizedBox(width: 8),
-            _summaryTile(t('Periodentage'), '${month.periodDays}', null),
-          ],
-        ]),
+        ],
+      ]),
       const SizedBox(height: 12),
       Row(children: [
         Expanded(
@@ -200,26 +150,23 @@ class _CalendarPageState extends State<CalendarPage> {
   Widget _legend(Widget mark, String text) => Row(mainAxisSize: MainAxisSize.min, children: [
         mark,
         const SizedBox(width: 4),
-        Text(t(text), style: const TextStyle(color: Color(0xFF838E88), fontSize: 11)),
+        Text(t(text), style: const TextStyle(color: muted, fontSize: 11)),
       ]);
 
   Widget _summaryTile(String label, String value, String? suffix) => Expanded(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: navBackground,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE5E9E5)),
+            border: Border.all(color: line),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: const TextStyle(color: Color(0xFF8D9792), fontSize: 11)),
+            Text(label, style: const TextStyle(color: muted, fontSize: 11)),
             const SizedBox(height: 4),
             Text.rich(TextSpan(children: [
-              TextSpan(
-                  text: value,
-                  style: const TextStyle(color: Color(0xFF385247), fontSize: 22, fontWeight: FontWeight.w700)),
-              if (suffix != null)
-                TextSpan(text: ' $suffix', style: const TextStyle(color: Color(0xFF919B96), fontSize: 11)),
+              TextSpan(text: value, style: const TextStyle(color: primary, fontSize: 22, fontWeight: FontWeight.w700)),
+              if (suffix != null) TextSpan(text: ' $suffix', style: const TextStyle(color: faint, fontSize: 11)),
             ])),
           ]),
         ),
@@ -228,12 +175,10 @@ class _CalendarPageState extends State<CalendarPage> {
 
 /// Ein Tag im Kalender; antippen öffnet das Tagesblatt.
 class _DayCell extends StatelessWidget {
-  const _DayCell({required this.state, required this.date, required this.periodOnly, required this.expected});
+  const _DayCell({required this.state, required this.date});
 
   final AppState state;
   final DateTime date;
-  final bool periodOnly; // nur Periode zeigen (Farbe = Stärke), Stimmung und Glaube ausblenden
-  final bool expected; // geschätzter Tag der nächsten Periode (nur bei [periodOnly])
 
   @override
   Widget build(BuildContext context) {
@@ -241,14 +186,13 @@ class _DayCell extends StatelessWidget {
     final e = state.entries[key];
     final isToday = key == state.dayKey;
     final period = state.showPeriod && e != null && e.period > 0;
-    final faith = !periodOnly && state.showFaith && e != null && e.hasFaith;
-    final mood = !periodOnly && e != null && e.mood > 0;
+    final faith = state.showFaith && e != null && e.hasFaith;
+    final mood = e != null && e.mood > 0;
     final label = [
       '${date.day}.',
       if (mood) '${t('Stimmung')} ${t(moodLabels[e.mood])}',
       if (period) '${t('Periode')} ${t('Stärke')} ${e.period}',
       if (faith) t('Glaube'),
-      if (expected && !period) t('Periode erwartet'),
     ].join(', ');
 
     return Semantics(
@@ -265,12 +209,9 @@ class _DayCell extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.fromLTRB(4, 5, 3, 3),
           decoration: BoxDecoration(
-            color: mood ? moodColors[e.mood] : (periodOnly && period ? periodShade(e.period) : surface),
+            color: mood ? moodColors[e.mood] : surface,
             borderRadius: BorderRadius.circular(9),
-            border: Border.all(
-              color: isToday ? primary : (expected && !period ? periodRed : const Color(0xFFEDF0ED)),
-              width: isToday || (expected && !period) ? 2 : 1,
-            ),
+            border: Border.all(color: isToday ? primary : divider, width: isToday ? 2 : 1),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +219,7 @@ class _DayCell extends StatelessWidget {
             children: [
               Text('${date.day}',
                   style: TextStyle(
-                      color: const Color(0xFF5E6C65),
+                      color: const Color(0xFF5C6660),
                       fontSize: 11,
                       height: 1.2,
                       fontWeight: isToday ? FontWeight.w700 : FontWeight.w400)),
@@ -307,16 +248,4 @@ class _DayCell extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Legenden-Zeichen für erwartete Periodentage: roter Ring wie der Rahmen der Tage.
-class _ExpectedMark extends StatelessWidget {
-  const _ExpectedMark();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: 8,
-        height: 8,
-        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: periodRed, width: 1.5)),
-      );
 }

@@ -77,10 +77,11 @@ class SubQuestion extends StatelessWidget {
 
 /// Überschrift für einen Bereich im Check-in (Körperlich / Seelisch).
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.icon, required this.title});
+  const SectionHeader({super.key, required this.icon, required this.title, this.tint = selectedGreen});
 
   final IconData icon;
   final String title;
+  final Color tint; // pastelliges Abzeichen hinter dem Symbol
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -88,8 +89,12 @@ class SectionHeader extends StatelessWidget {
         child: Semantics(
           header: true,
           child: Row(children: [
-            Icon(icon, size: 20, color: primary),
-            const SizedBox(width: 8),
+            Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(color: tint, shape: BoxShape.circle),
+              child: Icon(icon, size: 18, color: primary),
+            ),
+            const SizedBox(width: 10),
             Text(title, style: const TextStyle(color: primary, fontSize: 18, fontWeight: FontWeight.w700)),
           ]),
         ),

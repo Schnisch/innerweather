@@ -121,8 +121,8 @@ class TagChips extends StatelessWidget {
             for (final tag in tags)
               InputChip(
                 label: Text(tag),
-                labelStyle: const TextStyle(color: Color(0xFF567063), fontSize: 12),
-                backgroundColor: const Color(0xFFEDF2ED),
+                labelStyle: const TextStyle(color: primary, fontSize: 12),
+                backgroundColor: selectedGreen,
                 side: BorderSide.none,
                 shape: const StadiumBorder(),
                 deleteButtonTooltipMessage: '${t('Entfernen')}: $tag',

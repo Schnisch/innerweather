@@ -11,11 +11,11 @@ const moodLabels = ['', 'Sehr gut', 'Gut', 'Okay', 'Nicht gut', 'Schlecht'];
 
 /// Belastungen mit Tageszeiten und Auslöser: Frage im Check-in, Kurzname für Kalender/Übersicht.
 const symptomCategories = [
-  (key: 'panic', title: 'Panik gehabt?', label: 'Panik', hint: 'Mehrfachauswahl möglich'),
-  (key: 'stress', title: 'Nicht stressresistent', label: 'Nicht stressresistent', hint: null),
-  (key: 'unrest', title: 'Innere Unruhe', label: 'Innere Unruhe', hint: null),
-  (key: 'emotional', title: 'Schnell emotional', label: 'Schnell emotional', hint: null),
-  (key: 'mental', title: 'Mental bedrückend', label: 'Mental bedrückend', hint: 'Unterschwellig'),
+  (key: 'panic', title: 'Heute Panik gehabt?', label: 'Panik', hint: null),
+  (key: 'stress', title: 'Gestresst gewesen?', label: 'Nicht stressresistent', hint: null),
+  (key: 'unrest', title: 'Innere Unruhe gefühlt?', label: 'Innere Unruhe', hint: null),
+  (key: 'emotional', title: 'Schnell emotional geworden?', label: 'Schnell emotional', hint: null),
+  (key: 'mental', title: 'Mental bedrückend gefühlt?', label: 'Mental bedrückend', hint: null),
 ];
 
 /// Geistliche Fragen des Tages (Bereich „Glaube“).
