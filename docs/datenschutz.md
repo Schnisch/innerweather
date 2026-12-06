@@ -14,7 +14,7 @@ keine Analyse-, Werbe- oder Tracking-Dienste und hat kein Benutzerkonto.
 
 ## Verantwortlich
 
-[Name, Anschrift, E-Mail – vor der Veröffentlichung eintragen]
+Schnisch
 
 ## Welche Daten du einträgst
 

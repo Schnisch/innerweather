@@ -1,139 +1,60 @@
 <p align="center">
-  <img src="assets/icon/icon.png" width="96" alt="Innerweather-Logo">
+  <img src="assets/icon/icon.png" width="96" alt="Innerweather logo">
 </p>
 
 <h1 align="center">Innerweather</h1>
 
 <p align="center">
-  <b>Dein inneres Wetter im Blick – ein ruhiger, täglicher Check-in für Körper, Seele und Glauben.</b><br>
-  Privat, offline und ohne Konto.
+  <b>Keep an eye on your inner weather – a calm daily check-in for body, mind and faith.</b><br>
+  Private, offline and no account needed.
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/heute.png" width="260" alt="Tages-Check-in">
+  <img src="docs/screenshots/heute.png" width="260" alt="Daily check-in">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/uebersicht.png" width="260" alt="Monatsübersicht">
+  <img src="docs/screenshots/uebersicht.png" width="260" alt="Monthly overview">
 </p>
 
-## Was ist Innerweather?
+## What is Innerweather?
 
-Innerweather hilft dir, jeden Tag in einer Minute festzuhalten, wie es dir geht – und mit der Zeit Muster zu
-erkennen: Wann geht es dir gut, was belastet dich, wie hängen Schlaf, Stimmung und Beschwerden zusammen?
+Innerweather helps you capture how you feel in about a minute a day – and spot patterns over time: When do you feel
+good, what weighs on you, and how are sleep, mood and symptoms connected?
 
-## Funktionen
+## Features
 
-- **Täglicher Check-in** – Stimmung von 1 bis 5, Schlaf, Essen, Gefühle und Dankbarkeit
-- **Körperlich & Seelisch** – Beschwerden wie Panik, Stress oder innere Unruhe mit Tageszeit und Auslöser
-- **Periode** (optional) – Stärke und Beschwerden mit eintragen
-- **Glaube** (optional) – Bibelstelle des Tages und Gebetsanliegen
-- **Monatskalender** – jeder Tag in der Farbe seiner Stimmung
-- **Wochen- und Monatsübersicht** – das Wichtigste auf einen Blick, Details zum Aufklappen
-- **Vertraute** – behalte im Blick, wann du dich bei wem mal wieder melden solltest, inklusive Geburtstagen
-- **Erinnerung** – auf Wunsch eine tägliche Benachrichtigung zum Check-in
-- **Deutsch & Englisch**
+- **Daily check-in** – mood from 1 to 5, sleep, meals, feelings and gratitude
+- **Physical & emotional** – symptoms like panic, stress or inner restlessness, with time of day and trigger
+- **Period** (optional) – log intensity and symptoms
+- **Faith** (optional) – Bible verse of the day and prayer requests
+- **Monthly calendar** – every day in the colour of its mood
+- **Weekly and monthly overview** – the essentials at a glance, details when you expand them
+- **Trusted friends** – keep track of when to get in touch with whom again, including birthdays
+- **Reminder** – an optional daily notification for your check-in
+- **German & English**
 
-## Deine Daten gehören dir
+## Your data belongs to you
 
-- Alles bleibt **lokal auf deinem Handy** – keine Cloud, kein Konto, keine Werbung, kein Tracking
-- Keine automatische Cloud-Sicherung durch Android oder iCloud
-- Sicherung nur, wenn du sie willst: als ZIP-Datei exportieren und auf einem neuen Handy wiederherstellen
+- Everything stays **on your phone** – no cloud, no account, no ads, no tracking
+- No automatic cloud backup by Android or iCloud
+- Backups only when you want them: export as a ZIP file and restore it on a new phone
 
-Details stehen in der [Datenschutzerklärung](docs/datenschutz.md).
+Details are in the [privacy policy](docs/datenschutz.md) (German).
 
-## Installieren (Android)
+## Install (Android)
 
-1. Unter [**Releases**](../../releases) die neueste `app-release.apk` herunterladen.
-2. Die Datei auf dem Handy öffnen. Beim ersten Mal fragt Android, ob die Installation aus dieser Quelle erlaubt
-   werden soll – einmal bestätigen.
-3. Fertig. Updates installierst du genauso; deine Einträge bleiben dabei erhalten.
+1. Download the latest `app-release.apk` from [**Releases**](../../releases).
+2. Open the file on your phone. The first time, Android asks whether to allow installing from this source – confirm
+   once.
+3. Done. Updates are installed the same way; your entries are kept.
 
-> Eine iOS-Version gibt es derzeit nicht als Download.
+> There is currently no iOS version available for download.
 
 ---
 
-## Für Entwickler
+### Storage
 
-### Starten
-
-```bash
-flutter pub get
-```
-
-```bash
-flutter run
-```
-
-iOS lässt sich nur auf einem Mac mit Xcode bauen.
-
-### Speicherung
-
-- Tage, Gebetsanliegen und Vertraute: SQLite-Datenbank `innerweather.db` im privaten App-Ordner
-- Einstellungen (Profil, Sprache, Erinnerung, Tagesbeginn): `shared_preferences`
-- Keine Cloud-Sicherung (Android: `allowBackup=false`; iOS: Datenbank-Ordner vom iCloud-Backup ausgenommen)
-- Sicherung manuell über Export/Wiederherstellen als ZIP-Datei (unverschlüsselt); die App erinnert alle 30 Tage daran
-- Gescheiterte Schreibvorgänge werden angezeigt und erneut versucht; Wiederherstellen läuft in einer Transaktion
-
-### Veröffentlichen (Android)
-
-Release-Builds brauchen einen eigenen Signierschlüssel; ohne ihn bricht `flutter build apk --release` bzw.
-`flutter build appbundle` mit einer Meldung ab. Debug-Builds (Emulator, Android Studio) brauchen nichts.
-
-1. Schlüssel einmalig erzeugen (Passwörter selbst wählen, Datei **sicher aufbewahren** – ohne sie keine Updates):
-
-   ```bash
-   keytool -genkey -v -keystore ~/innerweather-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-   ```
-
-2. `android/key.properties` anlegen (steht in `.gitignore`, nie teilen oder einchecken):
-
-   ```properties
-   storePassword=<Passwort des Keystores>
-   keyPassword=<Passwort des Schlüssels>
-   keyAlias=upload
-   storeFile=<vollständiger Pfad zu innerweather-upload.jks>
-   ```
-
-3. Bauen:
-
-   ```bash
-   flutter build appbundle
-   ```
-
-4. Datenschutzerklärung und Play-Console-Angaben: `docs/datenschutz.md`, `docs/play-store.md`
-   (vorher Kontakt-Platzhalter ersetzen, auch in `lib/l10n/privacy.dart`).
-
-### Texte ändern
-
-- Deutsche Texte stehen direkt im Code (`lib/ui/…`) und sind zugleich Schlüssel für die englische Übersetzung in
-  `lib/l10n/strings.dart`. Wer einen deutschen Text ändert, muss den Schlüssel dort genauso ändern, sonst fehlt die
-  englische Übersetzung (es erscheint dann der deutsche Text).
-- Antwortmöglichkeiten in `lib/data/categories.dart` (z. B. Schlaf „Gut/Geht so/Schlecht“) werden **gespeichert**. Diese bitte
-  nicht umbenennen, sonst passen bereits gespeicherte Einträge nicht mehr.
-- Datenschutzerklärung: `lib/l10n/privacy.dart` (in der App) und `docs/datenschutz.md` (für die Website) gleich halten.
-
-### Code-Struktur
-
-```
-lib/
-  main.dart                  App-Start
-  theme.dart                 Farben, Schriften, Karten- und Eingabe-Stil
-  l10n/strings.dart          Übersetzungen (Deutsch → Englisch), Datums- und Zahlformate
-  l10n/privacy.dart          Datenschutzerklärung (in der App angezeigt)
-  data/                      Datenschicht ohne Oberfläche
-    categories.dart          Antwortmöglichkeiten und Kategorien des Check-ins
-    day_entry.dart           Ein Tag (DayEntry, Meal), Datums-Schlüssel, Tagesbeginn
-    friend.dart              Freund, Fälligkeit (3/8/12 Wochen) und Sortierung
-    entry_store.dart         SQLite + shared_preferences, Übernahme alter Daten
-    summary.dart             Zusammenfassung eines Zeitraums
-    backup.dart              Sicherungsdatei erzeugen und prüfen
-  services/reminder.dart     Tägliche Erinnerung und Geburtstage
-  services/system_settings.dart  Akku-Prüfung (Android), iCloud-Ausnahme (iOS) über eigenen Kanal
-  state/app_state.dart       Gesamter Zustand; jede Änderung und jedes Speichern läuft hierüber
-  ui/
-    home_page.dart           Einrichtung oder Tabs, je nach Stand
-    backup_actions.dart      Export/Wiederherstellen mit System-Dialogen
-    pickers.dart             Uhrzeit und Datum wählen
-    onboarding/              Fragen beim ersten Öffnen
-    today/  faith/  friends/  calendar/  settings/
-    widgets/                 Wiederverwendbare Bausteine (Karten, Auswahl, Eingaben, Layout, Logo)
-```
+- Days, prayer requests and trusted friends: SQLite database `innerweather.db` in the app's private folder
+- Settings (profile, language, reminder, start of day): `shared_preferences`
+- No cloud backup (Android: `allowBackup=false`; iOS: database folder excluded from iCloud backup)
+- Manual backup via export/restore as a ZIP file (unencrypted); the app reminds you every 30 days
+- Failed writes are shown and retried; restoring runs in a single transaction

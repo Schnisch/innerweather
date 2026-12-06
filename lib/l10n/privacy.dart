@@ -2,7 +2,7 @@ import 'strings.dart';
 
 /// Verantwortliche Person mit Anschrift und E-Mail – vor einer Veröffentlichung eintragen
 /// (gleicher Text wie in docs/datenschutz.md).
-const privacyContact = '[Name, Anschrift, E-Mail – vor der Veröffentlichung eintragen]';
+const privacyContact = 'Schnisch, NO EMAIL, NO ADDRESS';
 const privacyDate = 'Dezember 2026';
 
 /// Datenschutzerklärung als (Überschrift, Text)-Abschnitte in der aktuellen Sprache.

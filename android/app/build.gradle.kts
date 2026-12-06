@@ -58,6 +58,13 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
     }
+
+    // Native Bibliotheken komprimiert packen: APK zum Herunterladen ~20 statt ~55 MB (installiert etwas größer)
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
 }
 
 kotlin {
